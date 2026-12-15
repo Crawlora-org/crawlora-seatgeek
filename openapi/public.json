@@ -1,0 +1,2005 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.CategoriesResult": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Category"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.Category": {
+      "properties": {
+        "event_count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "example": 1010100,
+          "type": "integer"
+        },
+        "image": {
+          "type": "string"
+        },
+        "is_visible": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "MLB",
+          "type": "string"
+        },
+        "next_event_datetime_utc": {
+          "type": "string"
+        },
+        "parent_id": {
+          "example": 1010000,
+          "type": "integer"
+        },
+        "performer_count": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "seo_event_type": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        },
+        "slug": {
+          "example": "mlb",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.CitiesResult": {
+      "properties": {
+        "cities": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.City"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.City": {
+      "properties": {
+        "country": {
+          "example": "United States",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "example": 72,
+          "type": "integer"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "name": {
+          "example": "Albuquerque",
+          "type": "string"
+        },
+        "radius": {
+          "example": "20mi",
+          "type": "string"
+        },
+        "show_concerts": {
+          "type": "boolean"
+        },
+        "show_sports": {
+          "type": "boolean"
+        },
+        "show_theater": {
+          "type": "boolean"
+        },
+        "slug": {
+          "example": "albuquerque",
+          "type": "string"
+        },
+        "state": {
+          "example": "New Mexico",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.Event": {
+      "properties": {
+        "date_tbd": {
+          "type": "boolean"
+        },
+        "datetime_local": {
+          "type": "string"
+        },
+        "datetime_utc": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "example": 17695775,
+          "type": "integer"
+        },
+        "is_open": {
+          "type": "boolean"
+        },
+        "performers": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.EventPerformer"
+          },
+          "type": "array"
+        },
+        "popularity": {
+          "type": "number"
+        },
+        "score": {
+          "type": "number"
+        },
+        "season_stage": {
+          "type": "string"
+        },
+        "short_title": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/seatgeek.EventStats"
+        },
+        "status": {
+          "type": "string"
+        },
+        "taxonomies": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Taxonomy"
+          },
+          "type": "array"
+        },
+        "time_tbd": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "example": "mlb",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue": {
+          "$ref": "#/definitions/seatgeek.Venue"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.EventPerformer": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "home_team": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "type": {
+          "example": "mlb",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.EventStats": {
+      "properties": {
+        "average_price": {
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "highest_price": {
+          "type": "number"
+        },
+        "listing_count": {
+          "type": "integer"
+        },
+        "lowest_price": {
+          "type": "number"
+        },
+        "lowest_sg_base_price": {
+          "type": "number"
+        },
+        "median_price": {
+          "type": "number"
+        },
+        "ticket_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.EventsByCategoryResult": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Event"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "taxonomy_id": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.EventsNearResult": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Event"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "geolocation": {
+          "$ref": "#/definitions/seatgeek.GeoResolved"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.GeoLocation": {
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.GeoResolved": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "display_name": {
+          "example": "Albuquerque, NM",
+          "type": "string"
+        },
+        "range": {
+          "example": "50mi",
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.Performer": {
+      "properties": {
+        "event_count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "has_upcoming_events": {
+          "type": "boolean"
+        },
+        "home_venue_id": {
+          "type": "integer"
+        },
+        "id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "num_upcoming_events": {
+          "type": "integer"
+        },
+        "popularity": {
+          "type": "number"
+        },
+        "score": {
+          "type": "number"
+        },
+        "short_name": {
+          "type": "string"
+        },
+        "taxonomies": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Taxonomy"
+          },
+          "type": "array"
+        },
+        "type": {
+          "example": "mlb",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.PerformerEventsResult": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Event"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "performer_id": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.PerformersResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "performers": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Performer"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.SearchEvent": {
+      "properties": {
+        "date_tbd": {
+          "type": "boolean"
+        },
+        "datetime_local": {
+          "type": "string"
+        },
+        "datetime_utc": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "lowest_price": {
+          "type": "number"
+        },
+        "short_title": {
+          "type": "string"
+        },
+        "time_tbd": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "type": {
+          "example": "mlb",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue_location": {
+          "example": "Los Angeles, CA",
+          "type": "string"
+        },
+        "venue_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.SearchPerformer": {
+      "properties": {
+        "event_count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        },
+        "type": {
+          "example": "mlb",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.SearchResult": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.SearchEvent"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "performers": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.SearchPerformer"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "venues": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.SearchVenue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.SearchVenue": {
+      "properties": {
+        "capacity": {
+          "type": "integer"
+        },
+        "display_location": {
+          "example": "Los Angeles, CA",
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.Taxonomy": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "example": 1010100,
+          "type": "integer"
+        },
+        "name": {
+          "example": "mlb",
+          "type": "string"
+        },
+        "parent_id": {
+          "example": 1010000,
+          "type": "integer"
+        },
+        "seo_event_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.TrendingItem": {
+      "properties": {
+        "entity_id": {
+          "type": "integer"
+        },
+        "entity_image_url": {
+          "type": "string"
+        },
+        "entity_name": {
+          "type": "string"
+        },
+        "entity_type": {
+          "example": "event",
+          "type": "string"
+        },
+        "entity_url": {
+          "type": "string"
+        },
+        "event_datetime_local": {
+          "type": "string"
+        },
+        "event_datetime_utc": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "lowest_price": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "rank_change": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.TrendingResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.TrendingItem"
+          },
+          "type": "array"
+        },
+        "list_display_name": {
+          "type": "string"
+        },
+        "list_id": {
+          "type": "string"
+        },
+        "list_type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.Venue": {
+      "properties": {
+        "capacity": {
+          "type": "integer"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "example": "US",
+          "type": "string"
+        },
+        "display_location": {
+          "example": "Los Angeles, CA",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key this object does not carry as a typed\nproperty, exactly as SeatGeek sent it. Omitted when there are none.",
+          "type": "object"
+        },
+        "has_upcoming_events": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "location": {
+          "$ref": "#/definitions/seatgeek.GeoLocation"
+        },
+        "name": {
+          "type": "string"
+        },
+        "num_upcoming_events": {
+          "type": "integer"
+        },
+        "popularity": {
+          "type": "number"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/seatgeek.VenueStats"
+        },
+        "timezone": {
+          "example": "America/New_York",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.VenueEventsResult": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Event"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "venue_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.VenueStats": {
+      "properties": {
+        "event_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.VenuesResult": {
+      "properties": {
+        "extras": {
+          "description": "Extras holds every upstream key of the response wrapper this result does not\ncarry (for example the list meta's `took`), exactly as SeatGeek sent it.",
+          "type": "object"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "venues": {
+          "items": {
+            "$ref": "#/definitions/seatgeek.Venue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.CategoriesResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.citiesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.CitiesResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.eventResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.Event"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.eventsByCategoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.EventsByCategoryResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.eventsNearResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.EventsNearResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.performerEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.PerformerEventsResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.performerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.Performer"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.performersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.PerformersResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.SearchResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.trendingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.TrendingResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.venueEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.VenueEventsResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.venueResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.Venue"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "seatgeek.venuesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/seatgeek.VenuesResult"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/seatgeek/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns SeatGeek's full event-category tree (e.g. Sports > Baseball > MLB, Concerts, Theater), root and leaf nodes together. Each category's id is the value seatgeek-events-by-category's taxonomy_id parameter accepts.",
+        "operationId": "seatgeek-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SeatGeek's event categories",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/cities": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns SeatGeek's own curated \"browse by city\" directory (87 metro areas as of 2026-09-15): id, name, state, country, coordinates, and which verticals (concerts/sports/theater) it supports. Each city's lat/lon pairs directly with GET /seatgeek/events-near.",
+        "operationId": "seatgeek-cities",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.citiesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SeatGeek's curated metro areas",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/event": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one SeatGeek event's full detail: title, timing, venue, performers, category taxonomy, and SeatGeek's own live secondary-market pricing snapshot (listing/ticket counts, average/median/lowest/highest price). id is SeatGeek's own numeric event id, obtained from a search or performer-events result. Pricing is SeatGeek's aggregate snapshot (its extra stats keys are in stats.extras); the event payload has no per-seat listing rows. Every other upstream key (address, links, themes, display and venue config, map, ticketmaster block and the rest) is returned in extras.",
+        "operationId": "seatgeek-event",
+        "parameters": [
+          {
+            "description": "SeatGeek's own numeric event id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 17695775
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.eventResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SeatGeek event's detail",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/events-by-category": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of SeatGeek events under a category/taxonomy, soonest first. taxonomy_id is a SeatGeek category id from GET /seatgeek/categories, e.g. 1010100 for MLB.",
+        "operationId": "seatgeek-events-by-category",
+        "parameters": [
+          {
+            "description": "A SeatGeek taxonomy id from GET /seatgeek/categories",
+            "in": "query",
+            "name": "taxonomy_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1010100
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.eventsByCategoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse SeatGeek events by category",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/events-near": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of SeatGeek events near a coordinate, soonest first -- the same call its city pages and homepage location-based sections make. Pair with GET /seatgeek/cities for a curated list of coordinates, or pass any coordinate directly.",
+        "operationId": "seatgeek-events-near",
+        "parameters": [
+          {
+            "description": "Latitude",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 35.08794
+          },
+          {
+            "description": "Longitude",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": -106.6357
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.eventsNearResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse SeatGeek events near a coordinate",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/performer": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one SeatGeek performer's (sports team, artist, or show) full detail by direct id lookup: name, type, image, popularity, home venue id, upcoming-event counts, and category taxonomy. id is SeatGeek's own numeric performer id, obtained from a search result. Use this when you already have a bare performer id and want to skip a search round-trip; seatgeek-search returns the same fields for a query.",
+        "operationId": "seatgeek-performer",
+        "parameters": [
+          {
+            "description": "SeatGeek's own numeric performer id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.performerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SeatGeek performer's detail",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/performer-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a SeatGeek performer's (sports team, artist, or show) upcoming event schedule, soonest first. performer_id is SeatGeek's own numeric performer id, obtained from a search result (e.g. 1 for the Los Angeles Dodgers).",
+        "operationId": "seatgeek-performer-events",
+        "parameters": [
+          {
+            "description": "SeatGeek's own numeric performer id",
+            "in": "query",
+            "name": "performer_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.performerEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SeatGeek performer's event schedule",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/performers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of SeatGeek's performer directory (sports teams, artists and shows) from the public API host. Filter by q (name search), taxonomy_id (a category id from GET /seatgeek/categories), slug (exact) or ids (comma-separated, up to 25); sort is score.desc or score.asc, otherwise SeatGeek's relevance order. Each performer carries the full performer detail; every upstream key the typed fields do not model is in extras. Page past the end returns an empty list.",
+        "operationId": "seatgeek-performers",
+        "parameters": [
+          {
+            "description": "Name search",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "yankees"
+          },
+          {
+            "description": "Category id from seatgeek-categories",
+            "in": "query",
+            "name": "taxonomy_id",
+            "type": "integer",
+            "x-example": 1010100
+          },
+          {
+            "description": "Exact performer slug",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "new-york-yankees"
+          },
+          {
+            "description": "Comma-separated performer ids, up to 25",
+            "in": "query",
+            "name": "ids",
+            "type": "string",
+            "x-example": "1,2"
+          },
+          {
+            "description": "Sort",
+            "enum": [
+              "score.desc",
+              "score.asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.performersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SeatGeek performers",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Free-text search across SeatGeek's own catalog of events, performers (sports teams, artists, and shows), and venues -- the same call the site's own search box and search-results page use. Any of the three result lists may come back empty for a query with no matches in that type.",
+        "operationId": "seatgeek-search",
+        "parameters": [
+          {
+            "description": "Free-text search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "dodgers"
+          },
+          {
+            "default": 10,
+            "description": "Maximum results per result type (events/performers/venues), 1-50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search SeatGeek events, performers, and venues",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/trending": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns SeatGeek's ranked \"trending near you\" events for the required `lat` and `lon`. Each item has the event name, URL and image, local and UTC start times, `lowest_price` on the secondary market where available, current `rank` and `rank_change`. The list is identified by `list_id`, `list_type` and `list_display_name`.",
+        "operationId": "seatgeek-trending",
+        "parameters": [
+          {
+            "description": "Latitude",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 40.7128
+          },
+          {
+            "description": "Longitude",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": -74.006
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.trendingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get SeatGeek's trending-near-you events",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/venue": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one SeatGeek venue's full detail: address, city/state/country, timezone, capacity, coordinates, and upcoming-event counts. id is SeatGeek's own numeric venue id, obtained from a search or event result.",
+        "operationId": "seatgeek-venue",
+        "parameters": [
+          {
+            "description": "SeatGeek's own numeric venue id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.venueResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SeatGeek venue's detail",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/venue-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a SeatGeek venue's upcoming event schedule, soonest first. venue_id is SeatGeek's own numeric venue id, obtained from a search or event result (e.g. 1 for UNIQLO Field at Dodger Stadium).",
+        "operationId": "seatgeek-venue-events",
+        "parameters": [
+          {
+            "description": "SeatGeek's own numeric venue id",
+            "in": "query",
+            "name": "venue_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.venueEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a SeatGeek venue's event schedule",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    },
+    "/seatgeek/venues": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of SeatGeek's venue directory from the public API host. Filter by q (name search), city (matched loosely by SeatGeek), state and country (two-letter codes; an unknown state is a 400), postal_code, lat plus lon plus range (a number followed by mi or km; all three are required together), slug (exact) or ids (comma-separated, up to 25); sort is score.desc or score.asc, otherwise SeatGeek's relevance order. Each venue carries the full venue detail, with every upstream key the typed fields do not model in extras. A page past the end returns an empty list.",
+        "operationId": "seatgeek-venues",
+        "parameters": [
+          {
+            "description": "Name search",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "target"
+          },
+          {
+            "description": "City name",
+            "in": "query",
+            "name": "city",
+            "type": "string",
+            "x-example": "Minneapolis"
+          },
+          {
+            "description": "Two-letter state or province code",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "MN"
+          },
+          {
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Postal code",
+            "in": "query",
+            "name": "postal_code",
+            "type": "string",
+            "x-example": "55403"
+          },
+          {
+            "description": "Latitude; requires lon and range",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 44.98
+          },
+          {
+            "description": "Longitude; requires lat and range",
+            "in": "query",
+            "name": "lon",
+            "type": "number",
+            "x-example": -93.27
+          },
+          {
+            "description": "Radius, a number followed by mi or km",
+            "in": "query",
+            "name": "range",
+            "type": "string",
+            "x-example": "10mi"
+          },
+          {
+            "description": "Exact venue slug",
+            "in": "query",
+            "name": "slug",
+            "type": "string",
+            "x-example": "target-field"
+          },
+          {
+            "description": "Comma-separated venue ids, up to 25",
+            "in": "query",
+            "name": "ids",
+            "type": "string",
+            "x-example": "1,10"
+          },
+          {
+            "description": "Sort",
+            "enum": [
+              "score.desc",
+              "score.asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 25,
+            "description": "Results per page, 1-50",
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/seatgeek.venuesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List SeatGeek venues",
+        "tags": [
+          "seatgeek"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "seatgeek"
+    }
+  ]
+}

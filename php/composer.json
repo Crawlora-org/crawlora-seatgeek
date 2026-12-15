@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/seatgeek",
+  "description": "PHP client for Crawlora's hosted SeatGeek API. Access event search, performers, venues, taxonomies, and nearby event listings.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "seatgeek",
+    "seatgeek-api",
+    "seatgeek-scraper",
+    "seatgeek-data",
+    "seatgeek-event-search",
+    "seatgeek-performers",
+    "seatgeek-venues",
+    "seatgeek-taxonomies",
+    "seatgeek-nearby-event-listings"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Seatgeek\\": "src/Crawlora/Seatgeek/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Seatgeek\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=seatgeek-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-seatgeek",
+    "docs": "https://github.com/Crawlora-org/crawlora-seatgeek/blob/main/php/README.md"
+  }
+}

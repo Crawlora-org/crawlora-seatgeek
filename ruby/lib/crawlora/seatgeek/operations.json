@@ -1,0 +1,782 @@
+{
+  "platform": "seatgeek",
+  "operationCount": 13,
+  "operationIds": [
+    "seatgeek-categories",
+    "seatgeek-cities",
+    "seatgeek-event",
+    "seatgeek-events-by-category",
+    "seatgeek-events-near",
+    "seatgeek-performer",
+    "seatgeek-performer-events",
+    "seatgeek-performers",
+    "seatgeek-search",
+    "seatgeek-trending",
+    "seatgeek-venue",
+    "seatgeek-venue-events",
+    "seatgeek-venues"
+  ],
+  "methods": {
+    "categories": "seatgeek-categories",
+    "cities": "seatgeek-cities",
+    "event": "seatgeek-event",
+    "events_by_category": "seatgeek-events-by-category",
+    "events_near": "seatgeek-events-near",
+    "performer": "seatgeek-performer",
+    "performer_events": "seatgeek-performer-events",
+    "performers": "seatgeek-performers",
+    "search": "seatgeek-search",
+    "trending": "seatgeek-trending",
+    "venue": "seatgeek-venue",
+    "venue_events": "seatgeek-venue-events",
+    "venues": "seatgeek-venues"
+  },
+  "operations": {
+    "seatgeek-categories": {
+      "id": "seatgeek-categories",
+      "method": "GET",
+      "path": "/seatgeek/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-cities": {
+      "id": "seatgeek-cities",
+      "method": "GET",
+      "path": "/seatgeek/cities",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-event": {
+      "id": "seatgeek-event",
+      "method": "GET",
+      "path": "/seatgeek/event",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SeatGeek's own numeric event id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 17695775
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-events-by-category": {
+      "id": "seatgeek-events-by-category",
+      "method": "GET",
+      "path": "/seatgeek/events-by-category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "taxonomy_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "A SeatGeek taxonomy id from GET /seatgeek/categories",
+          "in": "query",
+          "name": "taxonomy_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1010100
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-events-near": {
+      "id": "seatgeek-events-near",
+      "method": "GET",
+      "path": "/seatgeek/events-near",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 35.08794
+        },
+        {
+          "description": "Longitude",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": -106.6357
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-performer": {
+      "id": "seatgeek-performer",
+      "method": "GET",
+      "path": "/seatgeek/performer",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SeatGeek's own numeric performer id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-performer-events": {
+      "id": "seatgeek-performer-events",
+      "method": "GET",
+      "path": "/seatgeek/performer-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "performer_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SeatGeek's own numeric performer id",
+          "in": "query",
+          "name": "performer_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-performers": {
+      "id": "seatgeek-performers",
+      "method": "GET",
+      "path": "/seatgeek/performers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "taxonomy_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "score.desc",
+            "score.asc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Name search",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "yankees"
+        },
+        {
+          "description": "Category id from seatgeek-categories",
+          "in": "query",
+          "name": "taxonomy_id",
+          "type": "integer",
+          "x-example": 1010100
+        },
+        {
+          "description": "Exact performer slug",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "new-york-yankees"
+        },
+        {
+          "description": "Comma-separated performer ids, up to 25",
+          "in": "query",
+          "name": "ids",
+          "type": "string",
+          "x-example": "1,2"
+        },
+        {
+          "description": "Sort",
+          "enum": [
+            "score.desc",
+            "score.asc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-search": {
+      "id": "seatgeek-search",
+      "method": "GET",
+      "path": "/seatgeek/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "dodgers"
+        },
+        {
+          "default": 10,
+          "description": "Maximum results per result type (events/performers/venues), 1-50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-trending": {
+      "id": "seatgeek-trending",
+      "method": "GET",
+      "path": "/seatgeek/trending",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 40.7128
+        },
+        {
+          "description": "Longitude",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": -74.006
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-venue": {
+      "id": "seatgeek-venue",
+      "method": "GET",
+      "path": "/seatgeek/venue",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SeatGeek's own numeric venue id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-venue-events": {
+      "id": "seatgeek-venue-events",
+      "method": "GET",
+      "path": "/seatgeek/venue-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "venue_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "SeatGeek's own numeric venue id",
+          "in": "query",
+          "name": "venue_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "seatgeek-venues": {
+      "id": "seatgeek-venues",
+      "method": "GET",
+      "path": "/seatgeek/venues",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "city",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "postal_code",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "range",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "ids",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "score.desc",
+            "score.asc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Name search",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "target"
+        },
+        {
+          "description": "City name",
+          "in": "query",
+          "name": "city",
+          "type": "string",
+          "x-example": "Minneapolis"
+        },
+        {
+          "description": "Two-letter state or province code",
+          "in": "query",
+          "name": "state",
+          "type": "string",
+          "x-example": "MN"
+        },
+        {
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Postal code",
+          "in": "query",
+          "name": "postal_code",
+          "type": "string",
+          "x-example": "55403"
+        },
+        {
+          "description": "Latitude; requires lon and range",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 44.98
+        },
+        {
+          "description": "Longitude; requires lat and range",
+          "in": "query",
+          "name": "lon",
+          "type": "number",
+          "x-example": -93.27
+        },
+        {
+          "description": "Radius, a number followed by mi or km",
+          "in": "query",
+          "name": "range",
+          "type": "string",
+          "x-example": "10mi"
+        },
+        {
+          "description": "Exact venue slug",
+          "in": "query",
+          "name": "slug",
+          "type": "string",
+          "x-example": "target-field"
+        },
+        {
+          "description": "Comma-separated venue ids, up to 25",
+          "in": "query",
+          "name": "ids",
+          "type": "string",
+          "x-example": "1,10"
+        },
+        {
+          "description": "Sort",
+          "enum": [
+            "score.desc",
+            "score.asc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 25,
+          "description": "Results per page, 1-50",
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
